@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="HorseReplay pour iPhone et Apple Watch. Aide, achats et confidentialité. HorseReplay for iPhone and Apple Watch. Support, purchases and privacy.">
+<title>HorseReplay · Assistance et confidentialité / Support and privacy</title>
+<script>
+(function () {
+  const page = document.documentElement;
+  const localLanguage = /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+  function selectLanguage() {
+    const match = /^(?:#(?:support|privacy|terms|credits))-(fr|en)$/.exec(location.hash);
+    page.lang = match ? match[1] : page.lang || localLanguage;
+    document.title = page.lang === 'fr' ? 'HorseReplay · Assistance et confidentialité' : 'HorseReplay · Support and privacy';
+    if (match) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) {
+        target.scrollIntoView();
+        target.focus({preventScroll:true});
+      }
+    }
+  }
+  page.lang = localLanguage;
+  page.classList.add('localized');
+  selectLanguage();
+  window.addEventListener('hashchange', selectLanguage);
+})();
+</script>
+<style>
+:root{--ink:#0b302a;--text:#172c27;--link:#07584a;--muted:#435f56;--paper:#f9f7f0;--rule:#bccac1;--accent:#ffdc68;--deep:#0b302a;--cream:#f9f7f0;--focus:#2266c9}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#f4efe4;--text:#edf1ec;--link:#a7e6cc;--muted:#b3cbc2;--paper:#121e1b;--rule:#495d56;--focus:#ffdc68}
+}
+html.localized[lang=fr] [data-locale=en],html.localized[lang=en] [data-locale=fr]{display:none}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.75rem;background:var(--paper);color:var(--text);-webkit-text-size-adjust:100%}
+body{margin:0;font:1.075rem/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+header{background:var(--deep);color:var(--cream)}
+.wrap{width:min(100% - 2.4rem,62rem);margin-inline:auto}
+header .wrap{padding:clamp(1.7rem,5vw,3rem) 0 1.15rem}
+h1,h2{font-family:"Iowan Old Style",Georgia,serif;letter-spacing:-.035em;font-weight:700;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,10vw,4.7rem)}
+h2{font-size:clamp(1.8rem,5vw,2.7rem);color:var(--ink);margin-bottom:1.2rem}
+h3{font-size:1.1em;line-height:1.27;margin:1.7em 0 .4em;text-wrap:pretty}
+p,li{margin:.5em 0 1em;text-wrap:pretty}
+ul{padding-left:1.25em}
+a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+header a{color:var(--cream);--focus:var(--accent)}
+.brand,nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem 1.4rem}
+nav{margin-top:1.25rem;justify-content:flex-start}
+nav a,.language{display:inline-flex;align-items:center;min-height:44px;font-size:.98rem}
+.language,header .language{color:var(--accent);font-weight:600}
+section{padding:clamp(2.1rem,5vw,3.8rem) 0;border-bottom:1px solid var(--rule)}
+section>div{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,2fr);gap:clamp(1rem,3vw,2rem)}
+section>div+div{margin-top:2rem}
+section>div>div>h3:first-child,section>div>div>p:first-child{margin-top:0}
+.label a,.note,footer{font-size:.93rem;color:var(--muted)}
+.label a{display:inline-flex;align-items:center;min-height:44px}
+.label .note{margin:0}
+address{font-style:normal;margin-bottom:.75rem}
+address a{font-size:1.14rem;font-weight:600;display:inline-block;padding-block:.5rem}
+details{border-top:1px solid var(--rule)}
+summary{color:var(--ink);font-weight:650;cursor:pointer;line-height:1.4;padding:.9em 0;min-height:44px}
+summary::marker{color:var(--link)}
+details p{margin-top:0}
+footer{padding:2rem 0 3rem}
+footer a{display:inline-block;padding:.5rem 0}
+@media(max-width:46rem){
+  section>div{display:block}
+  .label{margin-bottom:1rem}
+  .label h2{margin-bottom:.35rem}
+  .label a{min-height:40px}
+  nav{margin-top:.7rem;column-gap:1.2rem}
+  body{font-size:1.02rem}
+}
+@media print{
+  header,.label h2,body{background:white;color:black}
+  nav,.language,.label a,footer{display:none!important}
+  section>div{display:block}
+  section,header .wrap{padding:1rem 0}
+  h2,h3{break-after:avoid}
+  details::details-content{display:block}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>HorseReplay</h1>
+      <a class="language" data-locale="fr" href="#support-en" lang="en" hreflang="en">English</a>
+      <a class="language" data-locale="en" href="#support-fr" lang="fr" hreflang="fr">Français</a>
+    </div>
+    <nav data-locale="fr" lang="fr" aria-label="Sommaire">
+      <a href="#support-fr">Assistance</a>
+      <a href="#terms-fr">Offre Pro</a>
+      <a href="#privacy-fr">Confidentialité</a>
+      <a href="#credits-fr">Crédits</a>
+    </nav>
+    <nav data-locale="en" lang="en" aria-label="Contents">
+      <a href="#support-en">Support</a>
+      <a href="#terms-en">Pro plans</a>
+      <a href="#privacy-en">Privacy</a>
+      <a href="#credits-en">Credits</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="support">
+    <div id="support-fr" data-locale="fr" lang="fr" tabindex="-1">
+      <div class="label">
+        <h2>Assistance</h2>
+        <a lang="en" hreflang="en" href="#support-en">Support in English</a>
+      </div>
+      <div>
+        <address>Bruno Matthieu Pennes<br><a href="mailto:bpennes@gmail.com?subject=HorseReplay%20%E2%80%93%20Assistance">bpennes@gmail.com</a></address>
+        <p>Indique le modèle de ton iPhone, la version d’iOS et ce que tu faisais quand le problème est apparu. Une description suffit. Garde tes vidéos, tes mots de passe et tes informations de paiement pour toi.</p>
+        <details open>
+          <summary>Où poser mon iPhone pour filmer la séance&nbsp;?</summary>
+          <p>Place ton iPhone à l’horizontale sur un support stable, en dehors de la piste, à mi-longueur du grand côté. Si tu manques de recul, essaie une vue en diagonale. Dans le guide, vérifie que tu vois les deux extrémités de ta zone de travail.</p>
+          <p>Fais un essai en passant près de la caméra puis à l’autre bout de la carrière. Ta tête et les sabots de ton cheval doivent rester dans l’image. Ton téléphone reste fixe pendant la prise. Le suivi et le zoom interviennent à la relecture.</p>
+        </details>
+        <details>
+          <summary>L’app suit un autre cheval. Que faire&nbsp;?</summary>
+          <p>Mets la vidéo en pause quand les chevaux sont bien séparés. Dans <strong>Cadrage</strong>, touche <strong>Choisir le cheval</strong> ou <strong>Corriger le suivi</strong>, puis touche ton cheval sur le plan large. Vérifie le passage suivant. Si ton cheval s’éloigne ou disparaît derrière un obstacle, une autre correction peut être nécessaire.</p>
+        </details>
+        <details>
+          <summary>Comment retrouver les passages sur un obstacle&nbsp;?</summary>
+          <p>Sur une vidéo filmée en plan fixe, ouvre <strong>Passages</strong> et touche l’obstacle sur le plan large. L’app propose des extraits pour les passages détectés dans cette zone. Si un saut manque, déplace la zone sur la trajectoire de ton cheval ou sélectionne le moment dans <strong>Extrait</strong>.</p>
+        </details>
+        <details>
+          <summary>Comment déclencher avec mon Apple Watch&nbsp;?</summary>
+          <p>Sur l’iPhone déverrouillé, ouvre <strong>Filmer</strong> et laisse cet écran au premier plan. Ouvre HorseReplay sur la montre jumelée. Quand la caméra est prête, touche <strong>Démarrer</strong>, puis <strong>Arrêter</strong> à la fin de la séance. Si la montre perd la connexion, vérifie l’état de l’enregistrement sur l’iPhone.</p>
+        </details>
+        <details>
+          <summary>Comment garder le plan large ou récupérer un export&nbsp;?</summary>
+          <p>Avant de filmer, tu peux activer <strong>Copier le plan large dans Photos</strong>. Après la séance, ouvre son menu sur l’accueil et choisis <strong>Sauvegarder l’original</strong>. Pour garder les deux vues, choisis <strong>Exporter</strong> puis <strong>Les deux</strong>.</p>
+          <p>Si l’export échoue, vérifie l’espace disponible sur l’iPhone et l’autorisation d’ajout à Photos. Essaie <strong>Fichiers</strong> comme destination. Avant de supprimer une séance, vérifie que ta copie s’ouvre bien.</p>
+        </details>
+        <details>
+          <summary>Mon achat Pro n’apparaît plus</summary>
+          <p>Utilise le compte Apple qui a servi à l’achat. Vérifie ta connexion, puis ouvre <strong>HorseReplay Pro</strong> à l’accueil et touche <strong>Restaurer mes achats</strong>. Consulte aussi <a href="#terms-fr">les options d’achat et d’abonnement</a>.</p>
+        </details>
+      </div>
+    </div>
+    <div id="support-en" data-locale="en" lang="en" tabindex="-1">
+      <div class="label">
+        <h2>Support</h2>
+        <a lang="fr" hreflang="fr" href="#support-fr">Assistance en français</a>
+      </div>
+      <div>
+        <address>Bruno Matthieu Pennes<br><a href="mailto:bpennes@gmail.com?subject=HorseReplay%20%E2%80%93%20Support">bpennes@gmail.com</a></address>
+        <p>Include your iPhone model, iOS version and what you were doing when the issue occurred. A description is enough. Please keep your videos, passwords and payment details private.</p>
+        <details open>
+          <summary>Where should I put my iPhone to film a ride?</summary>
+          <p>Mount your iPhone horizontally on a stable support outside the arena, halfway along the long side. If there’s little room to step back, try a diagonal view. Use the guide to check that you can see both ends of your riding area.</p>
+          <p>Record a short test near the camera and at the far end. Check that your head and your horse’s hooves stay in the shot. Your phone stays put while you ride. Tracking and zoom are applied after recording.</p>
+        </details>
+        <details>
+          <summary>How do I correct tracking if it switches horses?</summary>
+          <p>Pause when the horses are clearly separated. Under <strong>Frame</strong>, tap <strong>Choose horse</strong> or <strong>Adjust tracking</strong>, then tap yours in the wide shot. Check the next few seconds. You may need to repeat this if your horse moves far away or disappears behind a fence.</p>
+        </details>
+        <details>
+          <summary>How do I find my attempts over the same jump?</summary>
+          <p>For a recording from a fixed camera, open <strong>Passes</strong> and tap the jump in the wide shot. HorseReplay suggests clips for the passes it detects in that area. If one is missing, move the area onto your horse’s path or select the moment under <strong>Trim</strong>.</p>
+        </details>
+        <details>
+          <summary>How do I record from my Apple Watch?</summary>
+          <p>On your unlocked iPhone, tap <strong>Record</strong> and keep this screen open. Open HorseReplay on your paired watch. When the camera is ready, tap <strong>Start</strong> and then <strong>Stop</strong> at the end of your ride. If the watch loses its connection, check the recording status on your iPhone.</p>
+        </details>
+        <details>
+          <summary>How do I keep the wide shot or fix a failed export?</summary>
+          <p>Before you record, you can turn on <strong>Save wide shot to Photos</strong>. Afterwards, open the ride menu on the home screen and choose <strong>Save original</strong>. To keep both views, choose <strong>Export</strong> and then <strong>Both</strong>.</p>
+          <p>If an export fails, check your available storage and permission to add videos to Photos. Try saving to <strong>Files</strong>. Open your saved copy before deleting a ride.</p>
+        </details>
+        <details>
+          <summary>How do I get my Pro access back?</summary>
+          <p>Use the Apple Account you used for the purchase. Check your connection, open <strong>HorseReplay Pro</strong> on the home screen and tap <strong>Restore purchases</strong>. See <a href="#terms-en">purchases and subscriptions</a> for more options.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="terms">
+    <div id="terms-fr" data-locale="fr" lang="fr" tabindex="-1">
+      <div class="label">
+        <h2>HorseReplay Pro</h2>
+        <a lang="en" hreflang="en" href="#terms-en">Terms in English</a>
+      </div>
+      <div>
+        <h3>Ce que tu peux faire gratuitement</h3>
+        <p>Tu peux filmer, importer et revoir tes séances. Le premier export recadré d’une vidéo personnelle est offert pour un seul extrait, même si tu enregistres aussi l’original. La démo et la sauvegarde des originaux restent gratuites.</p>
+        <h3>Deux façons de passer à Pro</h3>
+        <p>Pro débloque les exports recadrés illimités et l’export de plusieurs passages en une fois. Le prix dans ta devise apparaît avant de confirmer l’achat sur l’App Store.</p>
+        <ul>
+          <li><strong>À vie.</strong> Tu paies une seule fois pour débloquer Pro.</li>
+          <li><strong>Au mois.</strong> L’abonnement dure un mois et se renouvelle automatiquement chaque mois jusqu’à sa résiliation. Apple facture l’achat à ton compte à la confirmation et peut prélever le renouvellement dans les 24 heures qui précèdent l’échéance.</li>
+        </ul>
+        <h3>Gérer ou arrêter l’abonnement</h3>
+        <p>Dans HorseReplay Pro, touche <strong>Gérer mon abonnement</strong>. Tu peux aussi ouvrir <strong>Réglages</strong> sur l’iPhone, toucher ton nom, puis <strong>Abonnements</strong> et <strong>HorseReplay</strong>. Pour éviter le prochain prélèvement, annule au moins 24 heures avant l’échéance. Vérifie la date de fin affichée par Apple. Supprimer l’app ou acheter l’accès à vie ne résilie pas un abonnement en cours.</p>
+        <p>Pour retrouver un achat à vie ou un abonnement actif, ouvre HorseReplay Pro et touche <strong>Restaurer mes achats</strong> avec le même compte Apple.</p>
+        <p><a href="https://support.apple.com/fr-fr/118428">Résilier avec Apple</a> · <a href="https://support.apple.com/fr-fr/118223">Demander un remboursement</a></p>
+        <p>Le <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">contrat de licence standard d’Apple</a> régit l’utilisation de l’app. Pour les achats en France, consulte les <a href="https://www.apple.com/legal/internet-services/itunes/fr/terms.html">conditions des services multimédias Apple</a>.</p>
+      </div>
+    </div>
+    <div id="terms-en" data-locale="en" lang="en" tabindex="-1">
+      <div class="label">
+        <h2>HorseReplay Pro</h2>
+        <a lang="fr" hreflang="fr" href="#terms-fr">Conditions en français</a>
+      </div>
+      <div>
+        <h3>What’s free</h3>
+        <p>You can record, import and review your rides. Your first reframed export from your own footage is free for one clip, even if you save the original with it. You can always use the demo and save your originals for free.</p>
+        <h3>Two ways to get Pro</h3>
+        <p>Pro unlocks unlimited reframed exports and lets you export several passes at once. The App Store shows the price in your currency before you confirm.</p>
+        <ul>
+          <li><strong>Lifetime.</strong> A single payment unlocks Pro.</li>
+          <li><strong>Monthly.</strong> The subscription runs for one month and renews automatically each month until cancelled. Apple charges your account at confirmation and may bill you for renewal in the 24 hours before the current period ends.</li>
+        </ul>
+        <h3>Manage or cancel your subscription</h3>
+        <p>Tap <strong>Manage subscription</strong> in HorseReplay Pro. You can also open <strong>Settings</strong> on your iPhone, tap your name, then <strong>Subscriptions</strong> and <strong>HorseReplay</strong>. To avoid the next charge, cancel at least 24 hours before renewal. Check the end date shown by Apple. Deleting the app or purchasing lifetime access does not cancel an active subscription.</p>
+        <p>To restore a lifetime purchase or an active subscription, open HorseReplay Pro and tap <strong>Restore purchases</strong> using the same Apple Account.</p>
+        <p><a href="https://support.apple.com/en-us/118428">Cancel through Apple</a> · <a href="https://support.apple.com/en-us/118223">Request a refund</a></p>
+        <p>The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple standard end user licence agreement</a> governs your use of the app. See the Apple Media Services terms for the <a href="https://www.apple.com/legal/internet-services/itunes/us/terms.html">United States</a> or the <a href="https://www.apple.com/legal/internet-services/itunes/uk/terms.html">United Kingdom</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section id="privacy">
+    <div id="privacy-fr" data-locale="fr" lang="fr" tabindex="-1">
+      <div class="label">
+        <h2>Politique de confidentialité</h2>
+        <p class="note">HorseReplay · iPhone et Apple Watch<br><time datetime="2026-12-18">18 décembre 2026</time></p>
+        <a lang="en" hreflang="en" href="#privacy-en">Privacy policy in English</a>
+      </div>
+      <div>
+        <p>HorseReplay fonctionne sans compte. L’analyse vidéo et le recadrage se font sur ton iPhone. L’app ne transmet ni tes séances ni tes notes à l’éditeur. Elle n’intègre ni publicité ni outil de mesure d’audience.</p>
+        <h3>Caméra, micro et photothèque</h3>
+        <p>La caméra sert à filmer. Si tu autorises le micro, l’iPhone enregistre aussi le son. Tu peux filmer sans le micro. Pour importer, tu sélectionnes toi-même les vidéos dans Photos ou Fichiers. L’ajout de copies à Photos nécessite ton autorisation. Tu peux modifier ces accès dans <strong>Réglages</strong>, sous <strong>Apps</strong>, puis <strong>HorseReplay</strong>.</p>
+        <h3>Où sont conservées tes séances&nbsp;?</h3>
+        <p>L’app conserve sur l’iPhone la vidéo filmée ou une copie de la vidéo importée, les vignettes, les données de cadrage, les repères, le nom et les notes de la séance. Ces données permettent de reprendre le travail au même endroit. Les dossiers des séances sont exclus de la sauvegarde iCloud. <strong>Enregistre une copie de tes originaux avant de changer d’iPhone ou de supprimer l’app.</strong></p>
+        <p>Dans le menu de la séance, touche <strong>Supprimer</strong> et confirme pour effacer la vidéo et ses données dans HorseReplay. Supprimer l’app efface les séances qu’elle contient. Les fichiers temporaires d’un export sont nettoyés à la fin de l’opération, au prochain export ou à la fermeture de la séance.</p>
+        <h3>Copies et partage</h3>
+        <p>Les copies dans Photos, Fichiers ou une autre app se gèrent séparément et peuvent se synchroniser avec un service en ligne selon tes réglages. Le partage transmet les fichiers choisis au service que tu sélectionnes. Vérifie le destinataire et le contenu avant l’envoi. L’original peut conserver le son et le lieu de tournage, même si tu coupes le son de l’extrait recadré.</p>
+        <h3>Apple Watch</h3>
+        <p>La montre jumelée échange avec l’iPhone les commandes et l’état de la caméra, notamment l’heure de démarrage, le retardateur et la qualité d’enregistrement. La vidéo reste sur l’iPhone. La télécommande n’utilise aucune donnée de santé.</p>
+        <h3>Réglages et achats</h3>
+        <p>L’app enregistre tes préférences sur l’iPhone et y mémorise si tu as utilisé ton premier export offert. Apple traite les achats et conserve leur historique. HorseReplay vérifie l’accès à Pro avec StoreKit. L’éditeur ne reçoit pas tes coordonnées bancaires. Consulte <a href="https://www.apple.com/fr/legal/privacy/fr-ww/">les règles de confidentialité d’Apple</a> pour les données traitées par Apple.</p>
+        <h3>Assistance et droits</h3>
+        <p>Si tu écris à <a href="mailto:bpennes@gmail.com?subject=HorseReplay%20%E2%80%93%20Confidentialit%C3%A9">bpennes@gmail.com</a>, Bruno Matthieu Pennes, éditeur de HorseReplay, utilise ton adresse et le contenu de ton message pour répondre à ta demande. Les échanges sont conservés dans <a href="https://policies.google.com/privacy?hl=fr">Gmail</a> le temps nécessaire au suivi de ta demande. Les messages ne servent pas à la prospection.</p>
+        <p>Écris à la même adresse pour demander l’accès à tes échanges, leur rectification, leur suppression ou la limitation de leur traitement. Tu peux aussi contacter ton autorité de protection des données, notamment <a href="https://www.cnil.fr/fr/adresser-une-plainte">la CNIL en France</a>.</p>
+        <h3>Consultation de cette page</h3>
+        <p>Cette page ne contient aucun outil de suivi publicitaire. Son hébergeur, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>, enregistre l’adresse IP des visiteurs pour la sécurité du service. Consulte <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">la politique de confidentialité de GitHub</a>.</p>
+      </div>
+    </div>
+    <div id="privacy-en" data-locale="en" lang="en" tabindex="-1">
+      <div class="label">
+        <h2>Privacy policy</h2>
+        <p class="note">HorseReplay · iPhone and Apple Watch<br><time datetime="2026-12-18">18 December 2026</time></p>
+        <a lang="fr" hreflang="fr" href="#privacy-fr">Confidentialité en français</a>
+      </div>
+      <div>
+        <p>HorseReplay works without an account. Video analysis and reframing take place on your iPhone. The app does not send your rides or notes to the developer. It contains no advertising or audience analytics tools.</p>
+        <h3>Camera, microphone and photo library</h3>
+        <p>The camera records video. If you allow microphone access, the iPhone also records sound. You can film without the microphone. You choose which videos to import from Photos or Files. Saving copies to Photos requires your permission. To change permissions, open <strong>Settings</strong>, then <strong>Apps</strong> and <strong>HorseReplay</strong>.</p>
+        <h3>Where are my rides stored?</h3>
+        <p>The app keeps each recording or a copy of each imported video on your iPhone, along with thumbnails, framing data, markers, the ride name and notes. These let you pick up where you left off. Ride folders are excluded from iCloud Backup. <strong>Save copies of your originals before changing phones or deleting the app.</strong></p>
+        <p>To remove a video and its data from HorseReplay, select <strong>Delete</strong> in the ride menu and confirm. Deleting the app removes the rides stored in it. The app cleans up temporary export files when the operation finishes, when you start another export or when you close the ride.</p>
+        <h3>Copies and sharing</h3>
+        <p>Copies in Photos, Files and other apps are managed separately and may sync to an online service depending on your settings. When you share, the selected files go to the service you choose. Check the recipient and contents before sending. The original may still include audio and location information even if you mute the reframed clip.</p>
+        <h3>Apple Watch</h3>
+        <p>The paired watch and iPhone exchange commands and camera status, including start time, timer and recording quality. The video stays on your iPhone. The remote control does not use any health data.</p>
+        <h3>Settings and purchases</h3>
+        <p>Your phone stores your preferences and whether you’ve used your free export. Apple processes purchases and holds your purchase history. HorseReplay checks your Pro access using StoreKit. The developer does not receive your payment card details. See <a href="https://www.apple.com/legal/privacy/en-ww/">Apple’s privacy policy</a> for data processed by Apple.</p>
+        <h3>Support and your rights</h3>
+        <p>If you email <a href="mailto:bpennes@gmail.com?subject=HorseReplay%20%E2%80%93%20Privacy">bpennes@gmail.com</a>, Bruno Matthieu Pennes, the developer of HorseReplay, uses your address and message to respond. Correspondence is kept in <a href="https://policies.google.com/privacy?hl=en">Gmail</a> for as long as needed to handle your request. Support messages are not used for marketing.</p>
+        <p>Write to the same address to request access to your correspondence, ask for corrections or deletion, or request limits on its use. You can also contact your local data protection authority, such as <a href="https://www.cnil.fr/fr/adresser-une-plainte">the CNIL in France</a>.</p>
+        <h3>Visiting this page</h3>
+        <p>This page has no advertising trackers. Its host, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>, records visitors’ IP addresses for security. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section id="credits">
+    <div id="credits-fr" data-locale="fr" lang="fr" tabindex="-1">
+      <div class="label"><h2>Crédits</h2><a lang="en" hreflang="en" href="#credits-en">Credits in English</a></div>
+      <div>
+        <h3>Vidéo de démonstration et captures de l’App Store</h3>
+        <p><a href="https://commons.wikimedia.org/wiki/File:C1_Dressage....webm">C1 Dressage...</a> de x JumpOverTheOxer, sous <a href="https://creativecommons.org/licenses/by/3.0/deed.fr">licence CC BY 3.0</a>. Extrait de 13,6 secondes converti en MP4, recadré et synchronisé avec le plan large. Les captures montrent des images de cet extrait.</p>
+        <h3>Détection du cheval</h3>
+        <p>YOLOv3 de Joseph Redmon et Ali Farhadi. <a href="https://huggingface.co/apple/coreml-YOLOv3">Modèle Core ML d’Apple</a> sous licence MIT. Le texte de la licence figure dans les réglages de l’app.</p>
+      </div>
+    </div>
+    <div id="credits-en" data-locale="en" lang="en" tabindex="-1">
+      <div class="label"><h2>Credits</h2><a lang="fr" hreflang="fr" href="#credits-fr">Crédits en français</a></div>
+      <div>
+        <h3>Demo video and App Store screenshots</h3>
+        <p><a href="https://commons.wikimedia.org/wiki/File:C1_Dressage....webm">C1 Dressage...</a> by x JumpOverTheOxer, licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. A 13.6-second excerpt was converted to MP4, reframed and synchronised with the wide shot. The screenshots include stills from the excerpt.</p>
+        <h3>Horse detection</h3>
+        <p>YOLOv3 by Joseph Redmon and Ali Farhadi. <a href="https://huggingface.co/apple/coreml-YOLOv3">Apple’s Core ML model</a> is available under the MIT licence. The licence text is included in the app’s settings.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div data-locale="fr" lang="fr">HorseReplay · Bruno Matthieu Pennes · <a href="#top">Haut de page</a></div>
+  <div data-locale="en" lang="en">HorseReplay · Bruno Matthieu Pennes · <a href="#top">Back to top</a></div>
+</footer>
+</body>
+</html>
